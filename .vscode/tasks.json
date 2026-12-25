@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ESP32: コンパイル",
+      "type": "process",
+      "command": "arduino-cli",
+      "args": ["compile", "--fqbn", "${input:board}", "${input:sketch}"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "ESP32: コンパイルして書き込み",
+      "type": "process",
+      "command": "arduino-cli",
+      "args": ["compile", "--fqbn", "${input:board}", "--upload", "--port", "${input:port}", "${input:sketch}"],
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "ESP32: シリアルモニタ",
+      "type": "process",
+      "command": "arduino-cli",
+      "args": ["monitor", "--port", "${input:port}", "--config", "baudrate=115200"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP32: ポート一覧",
+      "type": "process",
+      "command": "arduino-cli",
+      "args": ["board", "list"],
+      "problemMatcher": []
+    },
+    {
+      "label": "フォント再生成 (jpfont.h)",
+      "type": "process",
+      "command": "python",
+      "args": ["tools/make_font.py"],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "board",
+      "type": "pickString",
+      "description": "どのボードに書き込みますか",
+      "options": ["esp32:esp32:XIAO_ESP32C3", "esp32:esp32:esp32"],
+      "default": "esp32:esp32:XIAO_ESP32C3"
+    },
+    {
+      "id": "sketch",
+      "type": "pickString",
+      "description": "どのスケッチを使いますか",
+      "options": ["weather_dashboard", "epaper_demo", "epaper_diag"],
+      "default": "weather_dashboard"
+    },
+    {
+      "id": "port",
+      "type": "promptString",
+      "description": "ESP32 の COM ポート (「ESP32: ポート一覧」で確認できます)",
+      "default": "COM3"
+    }
+  ]
+}

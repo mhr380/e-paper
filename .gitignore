@@ -1,0 +1,8 @@
+# Wi-Fi のパスワードを含むので入れない (config.example.h をコピーして作る)
+weather_dashboard/config.h
+
+# ビルド生成物
+build/
+*.bin
+*.elf
+__pycache__/
