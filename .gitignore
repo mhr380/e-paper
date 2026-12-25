@@ -1,5 +1,5 @@
-# Wi-Fi のパスワードを含むので入れない (config.example.h をコピーして作る)
-weather_dashboard/config.h
+# Wi-Fi のパスワードを含むので入れない (secrets.example.h をコピーして作る)
+weather_dashboard/secrets.h
 
 # ビルド生成物
 build/

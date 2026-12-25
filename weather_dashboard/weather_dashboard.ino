@@ -2,7 +2,7 @@
 // WeAct Studio 3.7" 白黒 (416x240) + ESP32
 //
 // 起動 → Wi-Fi 接続 → 時刻合わせ (NTP) → 気象庁から天気取得 → 描画 → ディープスリープ
-// を UPDATE_MINUTES ごとに繰り返す。設定は config.h。
+// を UPDATE_MINUTES ごとに繰り返す。設定は config.h、Wi-Fi の設定は secrets.h。
 //
 // 必要なライブラリ: GxEPD2, ArduinoJson
 // 配線: ESP32 DevKit    CS=5,  D/C=17, RES=16, BUSY=4,  SDA=23,  SCL=18
@@ -17,6 +17,7 @@
 #include <driver/gpio.h>
 
 #include "config.h"
+#include "secrets.h"  // Wi-Fi の設定。secrets.example.h をコピーして作る
 #include "jpfont.h"
 
 // ピン設定はボードの種類で自動的に切り替わる
@@ -716,7 +717,7 @@ void setup() {
     now.tm_mday = 18;
     now.tm_wday = 3;
     show([&] { drawDashboard(sample, now, "--:--", battery); });
-    Serial.println("sample shown (set WIFI_SSID in config.h)");
+    Serial.println("sample shown (set WIFI_SSID in secrets.h)");
     return;
   }
 
